@@ -4,7 +4,7 @@
 	#include <string.h>
 	#include "nombresDeTipos.h"
 	#include "literal.h"
-	#include "tablaDeConstantes.h"
+	#include "tablaDeSimbolos.h"
 	#include "parser.tab.h"
 %}
 

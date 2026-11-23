@@ -4,11 +4,11 @@
 	#include <stdio.h>
 	#include "nombresDeTipos.h"
 	#include "literal.h"
-	#include "tablaDeConstantes.h"
+	#include "tablaDeSimbolos.h"
 	int yylex(); // Usamos la funcion que se crea gracias a flex
 	void yyerror(char *); // Prototipo de una funcion necesaria
 	extern FILE* yyin; // Usamos la varible de Flex en la que viene la entrada
-	TablaDeConstantes tc; //Es donde guardaremos las constantes
+	TablaDeSimbolos ts; //Es donde guardaremos los simbolos
 	#define YYDEBUG 1 //Permite activar el modo Debugg de Bison
 %}
 
@@ -310,9 +310,9 @@ int main(int argc, char **argv){
 		yyin = fopen(argv[0], "r");
 	else
 		yyin = stdin;
-	tc = nuevaTablaDeConstantes();
+	ts = nuevaTablaDeSimbolos();
 	yyparse();
-	imprimeTablaDeConstantes(tc);
+	imprimeTablaDeSimbolos(ts);
 }
 
 
