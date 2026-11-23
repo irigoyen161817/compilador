@@ -113,12 +113,16 @@
 	char caracter;
 	ValorBooleanoT booleano;
 	LiteralT literal;
+	ListaCadenas palid;
 }
 
  //PARTE 2.4: Asignacion de traducciones a las variables
 
 //%type <entero> listaDeclConstantesV  //para contar las que se definen
-
+%type <entero> d_tipoV
+%type <palid> lista_idV
+%type <entero> tipo_baseV
+%type <cadena> nombre_varV
 %%
 
  //zona producciones
@@ -160,18 +164,20 @@ declaracion_varV: varTK lista_d_varV fvarTK composicionSecuencialTK {}
 lista_d_tipoV: identificadorTK igualTK d_tipoV composicionSecuencialTK lista_d_tipoV {}
 	| /* vacio */ {}
 	;
-tipo_baseV: enteroTK {}
-	| realTK {}
-	| booleanoTK {}
-	| caracterTK {}
-	| cadenaTK {}
+tipo_baseV: enteroTK { $$ = ENTERO; }
+	| realTK { $$ = REAL; }
+	| booleanoTK { $$ = BOOLEANO; }
+	| caracterTK { $$ = CARACTER; }
+	| cadenaTK { $$ = CADENA; }
 	;
 d_tipoV: tuplaTK lista_camposV ftuplaTK {}
 	| tablaTK inicioArrayTK expresion_tV subrangoTK expresion_tV finArrayTK deTK d_tipoV {}
 	| identificadorTK {}
 	| expresion_tV subrangoTK expresion_tV {}
 	| refTK d_tipoV {}
-	| tipo_baseV {}
+	| tipo_baseV {
+		$$ = $1;
+	}
 	;
 expresion_tV: expresionV {}
 	| literalTK {}
@@ -187,14 +193,24 @@ literalV: literalEnteroTK   {}
 lista_d_cteV: nombre_varV igualTK literalV composicionSecuencialTK lista_d_cteV {}
 	| /* vacio */ {}
 	;
-lista_d_varV: lista_idV tipoVariableTK d_tipoV composicionSecuencialTK lista_d_varV {}
+lista_d_varV: lista_idV tipoVariableTK d_tipoV composicionSecuencialTK lista_d_varV {
+		//en $3 estara el tipo
+		//en $1 estaran los identificadores
+		ListaCadenas l;
+		for (l = $1; l != NULL; l = l->sig)
+			insertaSimbolo(&ts, l->nombre, $3);
+	}
 	| /* vacio */ {}
 	;
-lista_idV: nombre_varV separadorTK lista_idV {}
-	| nombre_varV {}
+lista_idV: nombre_varV separadorTK lista_idV {
+		$$ = nuevoNodoCadena($1, $3);
+	}
+	| nombre_varV {
+		$$ = nuevoNodoCadena($1, NULL);
+	}
 	;
-nombre_varV: identificadorTK {}
-	| identificadorBooleanoTK {}
+nombre_varV: identificadorTK { $$ = $1; }
+	| identificadorBooleanoTK { $$ = $1; }
 	;
 lista_camposV: nombre_varV tipoVariableTK d_tipoV composicionSecuencialTK lista_camposV {}
 	| /* vacio */ {}
