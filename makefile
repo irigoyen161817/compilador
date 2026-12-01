@@ -1,5 +1,5 @@
-compilador: parser.tab.c lex.yy.o literal.o literal.h nombresDeTipos.h tablaDeSimbolos.o tablaDeSimbolos.h listaCadenas.o listaCadenas.h
-	gcc -o compilador parser.tab.c lex.yy.o tablaDeSimbolos.o listaCadenas.o literal.o
+compilador: parser.tab.c lex.yy.o literal.o literal.h nombresDeTipos.h tablaDeSimbolos.o tablaDeSimbolos.h listaCadenas.o listaCadenas.h tablaDeCuadruplas.o tablaDeCuadruplas.h nombreDeOperadores.h
+	gcc -o compilador parser.tab.c lex.yy.o tablaDeSimbolos.o listaCadenas.o literal.o tablaDeCuadruplas.o
 
 parser.tab.c parser.tab.h: parser.y literal.h nombresDeTipos.h tablaDeSimbolos.h listaCadenas.h
 	bison -d -v -t parser.y
@@ -13,6 +13,9 @@ literal.o: literal.c
 
 tablaDeSimbolos.o: tablaDeSimbolos.c
 	gcc -c tablaDeSimbolos.c
+
+tablaDeCuadruplas.o: tablaDeCuadruplas.c
+	gcc -c tablaDeCuadruplas.c
 
 listaCadenas.o: listaCadenas.c
 	gcc -c listaCadenas.c
