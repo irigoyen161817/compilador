@@ -7,18 +7,20 @@
 #include "literal.h"
 #include "nombresDeTipos.h"
 
-typedef struct elementoTabla{
-    char* nombre;
+typedef struct elementoTabla
+{
+    char *nombre;
     NombreDeTipoT tipo;
 } ElementoTabla;
 
-typedef struct tablaDeSimbolos {
+typedef struct tablaDeSimbolos
+{
     ElementoTabla tabla[NUMERO_ELEMENTOS_TABLA];
     int indiceElementoLibre;
 } TablaDeSimbolos;
 
 TablaDeSimbolos nuevaTablaDeSimbolos(void);
-int insertaSimbolo(TablaDeSimbolos * tablaSimbolos, char * nombre, NombreDeTipoT tipo);
+int insertaSimbolo(TablaDeSimbolos *tablaSimbolos, char *nombre, NombreDeTipoT tipo);
 void imprimeTablaDeSimbolos(TablaDeSimbolos tablaSimbolos);
 int buscaSimbolo(TablaDeSimbolos * tablaSimbolos, char * nombre);
 NombreDeTipoT consultaTipo(TablaDeSimbolos * tablaSimbolos, int posicion);

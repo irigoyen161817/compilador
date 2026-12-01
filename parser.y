@@ -316,12 +316,8 @@ funcion_llV: identificadorTK parentesisAbiertoTK l_llV parentesisCerradoTK {}
 l_llV: expresionV separadorTK l_llV {}
 	| expresionV {}
 	;
-
 %%
 int main(int argc, char **argv){
-	#if defined YYDEBUG
-	yydebug=1;
-	#endif
 	++argv, --argc;
 	if (argc > 0)
 		yyin = fopen(argv[0], "r");
