@@ -230,7 +230,7 @@ decl_entV: entTK lista_d_varV {}
 decl_salV: salTK lista_d_varV {}
 	;
  //4.1.4
- expresionV: exp_aV {}
+ expresionV: exp_aV { $$ = $1; }
 	| exp_bV {}
 	| funcion_llV {}
 	;
@@ -242,7 +242,7 @@ exp_aV: exp_aV masTK exp_aV {}
 	| exp_aV modTK exp_aV {}
 	| exp_aV divTK exp_aV {}
 	| parentesisAbiertoTK exp_aV parentesisCerradoTK {}
-	| operandoV {}
+	| operandoV { $$ = $1; }
 	| literalEnteroTK {}
 	| literalRealTK {}
 	| menosTK exp_aV {}
@@ -263,7 +263,17 @@ oprelV: menorTK {}
 	| mayorIgualTK {}
 	| menorIgualTK {}
 	;
-operandoV: identificadorTK {}
+operandoV: identificadorTK
+	{
+		//E -> id (Tema 7, pag. 203, regla 6)
+		int posicion = buscaSimbolo(&ts, $1);
+		if (posicion == -1) {
+			printf("ERROR: la variable %s no esta declarada\n", $1);
+			YYABORT;
+		}
+		$$.place = posicion;
+		$$.tipo = consultaTipo(&ts, posicion);
+	}
 	| operandoV puntoTK operandoV {}
 	| operandoV inicioArrayTK expresionV finArrayTK {}
 	| operandoV refTK {}

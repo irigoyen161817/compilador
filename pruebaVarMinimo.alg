@@ -4,6 +4,7 @@ algoritmo prueba;
     var
         a, b: entero;
     fvar;
-    continuar
+    a := b;
+    a := y
 {Post: cierto}
 falgoritmo.
