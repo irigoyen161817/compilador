@@ -5,12 +5,14 @@
 	#include "nombresDeTipos.h"
 	#include "literal.h"
 	#include "tablaDeSimbolos.h"
+	#include "tablaDeCuadruplas.h"
 	#include "listaCadenas.h"
 	#include "expresion.h"
 	int yylex(); // Usamos la funcion que se crea gracias a flex
 	void yyerror(char *); // Prototipo de una funcion necesaria
 	extern FILE* yyin; // Usamos la varible de Flex en la que viene la entrada
 	TablaDeSimbolos ts; //Es donde guardaremos los simbolos
+	TablaDeCuadruplas tc; //Es donde guardaremos las cuadruplas
 	#define YYDEBUG 1 //Permite activar el modo Debugg de Bison
 %}
 
@@ -322,13 +324,16 @@ l_llV: expresionV separadorTK l_llV {}
 %%
 int main(int argc, char **argv){
 	++argv, --argc;
+
 	if (argc > 0)
 		yyin = fopen(argv[0], "r");
 	else
 		yyin = stdin;
 	ts = nuevaTablaDeSimbolos();
+	tc = nuevaTablaDeCuadruplas();
 	yyparse();
 	imprimeTablaDeSimbolos(ts);
+	imprimeTablaDeCuadruplas(tc);
 }
 
 
