@@ -5,6 +5,7 @@
 	#include "nombresDeTipos.h"
 	#include "literal.h"
 	#include "tablaDeSimbolos.h"
+	#include "listaCadenas.h"
 	int yylex(); // Usamos la funcion que se crea gracias a flex
 	void yyerror(char *); // Prototipo de una funcion necesaria
 	extern FILE* yyin; // Usamos la varible de Flex en la que viene la entrada

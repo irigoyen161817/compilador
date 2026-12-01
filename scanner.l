@@ -5,6 +5,7 @@
 	#include "nombresDeTipos.h"
 	#include "literal.h"
 	#include "tablaDeSimbolos.h"
+	#include "listaCadenas.h"
 	#include "parser.tab.h"
 %}
 

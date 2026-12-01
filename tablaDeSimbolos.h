@@ -17,14 +17,8 @@ typedef struct tablaDeSimbolos {
     int indiceElementoLibre;
 } TablaDeSimbolos;
 
-typedef struct nodoCadena {
-    char* nombre;
-    struct nodoCadena* sig;
-} NodoCadena, *ListaCadenas;
-
 TablaDeSimbolos nuevaTablaDeSimbolos(void);
 int insertaSimbolo(TablaDeSimbolos * tablaSimbolos, char * nombre, NombreDeTipoT tipo);
 void imprimeTablaDeSimbolos(TablaDeSimbolos tablaSimbolos);
-ListaCadenas nuevoNodoCadena(char * nombre, ListaCadenas sig);
 
 #endif

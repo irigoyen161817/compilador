@@ -40,14 +40,3 @@ void imprimeTablaDeSimbolos(TablaDeSimbolos tablaSimbolos) {
         printf("%d\t%s\t%d\n", i, tablaSimbolos.tabla[i].nombre, tablaSimbolos.tabla[i].tipo);
     }
 }
-
-ListaCadenas nuevoNodoCadena(char * nombre, ListaCadenas sig) {
-    ListaCadenas nodo = malloc(sizeof(NodoCadena));
-    if (nodo == NULL) {
-        printf("No hay memoria para guardar %s\n", nombre);
-        exit(1);
-    }
-    nodo->nombre = nombre;
-    nodo->sig = sig;
-    return nodo;
-}
