@@ -20,5 +20,8 @@ typedef struct tablaDeSimbolos {
 TablaDeSimbolos nuevaTablaDeSimbolos(void);
 int insertaSimbolo(TablaDeSimbolos * tablaSimbolos, char * nombre, NombreDeTipoT tipo);
 void imprimeTablaDeSimbolos(TablaDeSimbolos tablaSimbolos);
+int buscaSimbolo(TablaDeSimbolos * tablaSimbolos, char * nombre);
+NombreDeTipoT consultaTipo(TablaDeSimbolos * tablaSimbolos, int posicion);
+int nuevoTemporal(TablaDeSimbolos * tablaSimbolos, NombreDeTipoT tipo);
 
 #endif
