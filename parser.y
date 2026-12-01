@@ -6,6 +6,7 @@
 	#include "literal.h"
 	#include "tablaDeSimbolos.h"
 	#include "listaCadenas.h"
+	#include "expresion.h"
 	int yylex(); // Usamos la funcion que se crea gracias a flex
 	void yyerror(char *); // Prototipo de una funcion necesaria
 	extern FILE* yyin; // Usamos la varible de Flex en la que viene la entrada
@@ -115,6 +116,7 @@
 	ValorBooleanoT booleano;
 	LiteralT literal;
 	ListaCadenas palid;
+	ExpresionT expresion; //place y tipo de una expresion (Tema 7, pag. 201)
 }
 
  //PARTE 2.4: Asignacion de traducciones a las variables
@@ -124,6 +126,7 @@
 %type <palid> lista_idV
 %type <entero> tipo_baseV
 %type <cadena> nombre_varV
+%type <expresion> expresionV exp_aV operandoV
 %%
 
  //zona producciones
