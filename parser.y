@@ -416,6 +416,7 @@ int main(int argc, char **argv){
 	yyparse();
 	imprimeTablaDeSimbolos(ts);
 	imprimeTablaDeCuadruplas(tc);
+	imprimeCodigoTresDirecciones(tc, ts);
 }
 
 

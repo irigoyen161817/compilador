@@ -6,6 +6,7 @@
 #include <stdbool.h>
 #include "literal.h"
 #include "nombreDeOperadores.h"
+#include "tablaDeSimbolos.h"
 
 typedef struct elementoTablaCuadrupla
 {
@@ -25,5 +26,6 @@ typedef struct tablaDeCuadruplas
 TablaDeCuadruplas nuevaTablaDeCuadruplas(void);
 int gen(TablaDeCuadruplas *tablaCuadruplas, NombreDeOperadorT operador, int indiceOperando1TS, int indiceOperando2TS, int indiceResultadoTS);
 void imprimeTablaDeCuadruplas(TablaDeCuadruplas tablaCuadruplas);
+void imprimeCodigoTresDirecciones(TablaDeCuadruplas tablaCuadruplas, TablaDeSimbolos tablaSimbolos);
 
 #endif

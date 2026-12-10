@@ -6,6 +6,12 @@ static char * nombresOperadores[] = {
     "DIV_REAL", "DIV_ENT", "COPIA", "INTTOREAL", "MOD"
 };
 
+//Como se escribe cada operador al imprimir. Mismo orden que el enum de nombreDeOperadores.h
+static char * simbolosOperadores[] = {
+    "+", "+", "-", "-", "*", "*",
+    "/", "div", "", "inttoreal", "mod"
+};
+
 
 TablaDeCuadruplas nuevaTablaDeCuadruplas() {
     TablaDeCuadruplas tabla;
@@ -39,5 +45,30 @@ void imprimeTablaDeCuadruplas(TablaDeCuadruplas tablaCuadruplas) {
                tablaCuadruplas.tabla[i].indiceOperando1TS,
                tablaCuadruplas.tabla[i].indiceOperando2TS,
                tablaCuadruplas.tabla[i].indiceResultadoTS);
+    }
+}
+
+//Imprime cada cuadrupla como codigo de tres direcciones (x := y op z),
+//con los nombres de la tabla de simbolos en vez de sus posiciones
+void imprimeCodigoTresDirecciones(TablaDeCuadruplas tablaCuadruplas, TablaDeSimbolos tablaSimbolos) {
+    int i;
+    ElementoTablaCuadrupla c;
+    printf("CODIGO DE TRES DIRECCIONES\n");
+    for (i = 0; i < tablaCuadruplas.indiceElementoLibre; i++) {
+        c = tablaCuadruplas.tabla[i];
+        char * resultado = tablaSimbolos.tabla[c.indiceResultadoTS].nombre;
+        char * op1 = tablaSimbolos.tabla[c.indiceOperando1TS].nombre;
+        char * simbolo = simbolosOperadores[c.operador];
+
+        //copia: x := y
+        if (c.operador == COPIA)
+            printf("%d\t%s := %s\n", i, resultado, op1);
+        //un operando: x := op y
+        else if (c.indiceOperando2TS == -1)
+            printf("%d\t%s := %s %s\n", i, resultado, simbolo, op1);
+        //dos operandos: x := y op z
+        else
+            printf("%d\t%s := %s %s %s\n", i, resultado, op1, simbolo,
+                   tablaSimbolos.tabla[c.indiceOperando2TS].nombre);
     }
 }
