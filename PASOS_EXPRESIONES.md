@@ -25,7 +25,7 @@ ejecución) y su `tipo`. Las operaciones se apuntan como cuádruplas con `gen()`
 | — | Tabla de cuádruplas: `gen`, `imprimeTablaDeCuadruplas`, `tc` | Javier | hecho |
 | — | Completar enum: `COPIA`, `INTTOREAL`, `MOD`, `MENOS_UNARIO_ENT`, `MENOS_UNARIO_REAL` | Javier | pendiente |
 | 4 | Asignación `operandoV := expresionV` | | pendiente |
-| 5 | Literales numéricos | | pendiente |
+| 5 | Literales numéricos | Alejandro | hecho y probado (`pruebaLiterales.alg`) |
 | 6 | Operadores binarios `+ - * / div mod` | | pendiente |
 | 7 | Menos/más unario y paréntesis | | pendiente |
 | 8 | Prioridades y asociatividad (`%left`, `%prec`) | | pendiente |

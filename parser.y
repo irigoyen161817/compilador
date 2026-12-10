@@ -2,6 +2,7 @@
  // PARTE 1.2: Cosas que necesitamos que esten en el .c
 %{
 	#include <stdio.h>
+	#include <stdlib.h>
 	#include "nombresDeTipos.h"
 	#include "literal.h"
 	#include "tablaDeSimbolos.h"
@@ -243,8 +244,27 @@ exp_aV: exp_aV masTK exp_aV {}
 	| exp_aV divTK exp_aV {}
 	| parentesisAbiertoTK exp_aV parentesisCerradoTK {}
 	| operandoV { $$ = $1; }
-	| literalEnteroTK {}
-	| literalRealTK {}
+	| literalEnteroTK
+	{
+		char * nombre = malloc(32);
+		sprintf(nombre, "%d", $1);
+		
+		int posicion = buscaSimbolo(&ts, nombre);
+		if (posicion == -1)
+			posicion = insertaSimbolo(&ts, nombre, ENTERO);
+		$$.place = posicion;
+		$$.tipo = ENTERO;
+	}
+	| literalRealTK
+	{
+		char * nombre = malloc(32);
+		sprintf(nombre, "%f", $1);
+		int posicion = buscaSimbolo(&ts, nombre);
+		if (posicion == -1)
+			posicion = insertaSimbolo(&ts, nombre, REAL);
+		$$.place = posicion;
+		$$.tipo = REAL;
+	}
 	| menosTK exp_aV {}
 	| masTK exp_aV {}
 	;

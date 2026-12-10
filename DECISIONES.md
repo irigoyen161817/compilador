@@ -35,3 +35,19 @@ con nombres `_T1`, `_T2`, `_T3`, ...
 variable `T1`, el temporal no se podría insertar en la tabla de símbolos.
 Ningún identificador puede empezar por `_`, por lo que `_T1` nunca choca con
 una variable del usuario.
+
+## 3. Los literales numéricos se guardan en la tabla de símbolos
+
+**Decisión:** cuando una expresión aritmética contiene un literal (`2`,
+`3.5`), se mete en la tabla de símbolos como una entrada más: el nombre es el
+valor escrito como texto y el tipo es `ENTERO` o `REAL`. Si el mismo literal
+aparece varias veces, se reutiliza la entrada que ya existe.
+
+Los reales se escriben con `%f` (`2.0` queda `2.000000`). Como siempre
+llevan punto, el real `2.0` no se confunde con el entero `2`.
+
+**Motivo:** los operandos de una cuádrupla son posiciones de la tabla de
+símbolos (Tema 7, págs. 198–200, `E.place`), no valores. Un literal necesita
+una posición para poder ser operando, igual que los temporales `_T1`. Las
+transparencias solo tratan `E -> id`, así que esta parte la decidimos
+nosotros.
