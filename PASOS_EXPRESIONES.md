@@ -21,7 +21,7 @@ ejecución) y su `tipo`. Las operaciones se apuntan como cuádruplas con `gen()`
 | 0 | Acordar interfaz de `gen()` y del enum de operadores | los dos | hecho |
 | 1 | `buscaSimbolo`, `consultaTipo`, `nuevoTemporal` en la tabla de símbolos | Alejandro | hecho |
 | 2 | `ExpresionT` (place + tipo) en `%union` y `%type` | Alejandro | hecho |
-| 3 | `operandoV: identificadorTK` (E -> id) y reglas de paso | Alejandro | hecho, falta probar con `make` |
+| 3 | `operandoV: identificadorTK` (E -> id) y reglas de paso | Alejandro | hecho y probado |
 | — | Tabla de cuádruplas: `gen`, `imprimeTablaDeCuadruplas`, `tc` | Javier | hecho |
 | — | Completar enum: `COPIA`, `INTTOREAL`, `MOD`, `MENOS_UNARIO_ENT`, `MENOS_UNARIO_REAL` | Javier | pendiente |
 | 4 | Asignación `operandoV := expresionV` | | pendiente |

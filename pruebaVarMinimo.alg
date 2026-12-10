@@ -5,6 +5,6 @@ algoritmo prueba;
         a, b: entero;
     fvar;
     a := b;
-    a := y
+    a := z
 {Post: cierto}
 falgoritmo.
