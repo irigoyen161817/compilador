@@ -101,14 +101,14 @@
 %token <cadena>   literalCadenaTK
 %token <booleano> literalBooleanoTK
 %token <cadena> identificadorBooleanoTK
- //PARTE 2.3: Definiciones (algunas innecearias) de prioridades
+ //PARTE 2.3: Definiciones de prioridades
 
-%nonassoc constTK //hago no asociativo y de baja prioridad a constTK
-%right fconstTK //hago fcosntTK es mas prioritario que constTK y asociativo a derecha
-%left composicionSecuencialTK //Hago muy prioritario y asociativo a izquierdas al ;
 %left oTK
 %left yTK
 %right noTK //Hago noTK muy prioritario y asociativo a derecha
+%left masTK menosTK //+ y - misma prioridad, asociativos a izquierdas
+%left porTK divisionTK divTK modTK //* / div mod mas prioritarios que + y -
+%right menosUnarioTK //token ficticio para el menos y mas unario
 
  //PARTE 2.3: Creamos el union necesario para valores de flex y traducciones de bison
 
@@ -305,8 +305,8 @@ exp_aV: exp_aV masTK exp_aV
 		$$.place = posicion;
 		$$.tipo = REAL;
 	}
-	| menosTK exp_aV {}
-	| masTK exp_aV {}
+	| menosTK exp_aV %prec menosUnarioTK {}
+	| masTK exp_aV %prec menosUnarioTK {}
 	;
 exp_bV: exp_bV yTK exp_bV {}
 	| exp_bV oTK exp_bV {}
