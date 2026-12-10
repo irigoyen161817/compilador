@@ -51,3 +51,18 @@ símbolos (Tema 7, págs. 198–200, `E.place`), no valores. Un literal necesita
 una posición para poder ser operando, igual que los temporales `_T1`. Las
 transparencias solo tratan `E -> id`, así que esta parte la decidimos
 nosotros.
+
+## 4. `/` siempre da real; `div` y `mod` solo admiten enteros
+
+**Decisión:**
+
+- `/` es la división real: el resultado es siempre `REAL`, aunque los dos
+  operandos sean enteros (`7 / 2` da `3.5`). Los operandos enteros se
+  convierten antes con `INTTOREAL`.
+- `div` es la división entera y `mod` el resto: los dos operandos tienen que
+  ser enteros y el resultado es `ENTERO`. Con un operando real se da un error.
+
+**Motivo:** las transparencias (Tema 7, págs. 202–203) solo tratan `+` y `*`,
+y el enunciado (4.1.4) solo dice que las normas son "las habituales". Seguimos
+el convenio de Pascal, que encaja con los operadores que ya teníamos en el
+enum (`DIV_REAL` para `/` y `DIV_ENT` para `div`).

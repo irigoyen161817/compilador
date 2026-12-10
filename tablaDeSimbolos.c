@@ -3,7 +3,6 @@
 #include <string.h>
 #include "tablaDeSimbolos.h"
 
-//Nombre de cada tipo para imprimirlo. Mismo orden que el enum de nombresDeTipos.h
 static char * nombresTipos[] = {"BOOLEANO", "CADENA", "CARACTER", "ENTERO", "REAL"};
 
 

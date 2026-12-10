@@ -26,7 +26,7 @@ ejecución) y su `tipo`. Las operaciones se apuntan como cuádruplas con `gen()`
 | — | Enum: `COPIA`, `INTTOREAL` (los demás se añaden en los pasos 6 y 7) | Alejandro | hecho |
 | 4 | Asignación `operandoV := expresionV` | Alejandro | hecho y probado (`pruebaAsignacion.alg`, `pruebaAsignacionError.alg`) |
 | 5 | Literales numéricos | Alejandro | hecho y probado (`pruebaLiterales.alg`) |
-| 6 | Operadores binarios `+ - * / div mod` | | pendiente |
+| 6 | Operadores binarios `+ - * / div mod` | Alejandro | hecho y probado (`pruebaOperaciones.alg`, `pruebaOperacionesError.alg`) |
 | 7 | Menos/más unario y paréntesis | | pendiente |
 | 8 | Prioridades y asociatividad (`%left`, `%prec`) | | pendiente |
 | 9 | Programas de prueba de todo lo anterior | | pendiente |

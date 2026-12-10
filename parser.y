@@ -9,6 +9,7 @@
 	#include "tablaDeCuadruplas.h"
 	#include "listaCadenas.h"
 	#include "expresion.h"
+	ExpresionT generaOperacion(ExpresionT e1, ExpresionT e2, NombreDeOperadorT opEnt, NombreDeOperadorT opReal);
 	int yylex(); // Usamos la funcion que se crea gracias a flex
 	void yyerror(char *); // Prototipo de una funcion necesaria
 	extern FILE* yyin; // Usamos la varible de Flex en la que viene la entrada
@@ -236,12 +237,51 @@ decl_salV: salTK lista_d_varV {}
 	| funcion_llV {}
 	;
 
-exp_aV: exp_aV masTK exp_aV {}
-	| exp_aV menosTK exp_aV {}
-	| exp_aV porTK exp_aV {}
-	| exp_aV divisionTK exp_aV {}
-	| exp_aV modTK exp_aV {}
-	| exp_aV divTK exp_aV {}
+exp_aV: exp_aV masTK exp_aV
+	{
+		$$ = generaOperacion($1, $3, SUMA_ENT, SUMA_REAL);
+		if ($$.place == -1) YYABORT;
+	}
+	| exp_aV menosTK exp_aV
+	{
+		$$ = generaOperacion($1, $3, RESTA_ENT, RESTA_REAL);
+		if ($$.place == -1) YYABORT;
+	}
+	| exp_aV porTK exp_aV
+	{
+		$$ = generaOperacion($1, $3, MULT_ENT, MULT_REAL);
+		if ($$.place == -1) YYABORT;
+	}
+	| exp_aV divisionTK exp_aV
+	{
+		//Si los dos son enteros, se pasa E1 a real y generaOperacion convierte E2
+		ExpresionT e1 = $1;
+		if ($1.tipo == ENTERO && $3.tipo == ENTERO) {
+			e1.tipo = REAL;
+			e1.place = nuevoTemporal(&ts, REAL);
+			gen(&tc, INTTOREAL, $1.place, -1, e1.place);
+		}
+		$$ = generaOperacion(e1, $3, DIV_REAL, DIV_REAL);
+		if ($$.place == -1) YYABORT;
+	}
+	| exp_aV modTK exp_aV
+	{
+		//mod solo admite enteros
+		if ($1.tipo != ENTERO || $3.tipo != ENTERO) {
+			printf("ERROR: mod solo admite operandos enteros\n");
+			YYABORT;
+		}
+		$$ = generaOperacion($1, $3, MOD, MOD);
+	}
+	| exp_aV divTK exp_aV
+	{
+		//div solo admite enteros
+		if ($1.tipo != ENTERO || $3.tipo != ENTERO) {
+			printf("ERROR: div solo admite operandos enteros\n");
+			YYABORT;
+		}
+		$$ = generaOperacion($1, $3, DIV_ENT, DIV_ENT);
+	}
 	| parentesisAbiertoTK exp_aV parentesisCerradoTK {}
 	| operandoV { $$ = $1; }
 	| literalEnteroTK
@@ -383,3 +423,42 @@ void yyerror(char * s){
 	printf("\tBISON: ERROR, %s\n", s);
 }
 
+//E -> E1 op E2 con tipos
+//Se usa un solo temporal T, si hay error devuelve place = -1.
+ExpresionT generaOperacion(ExpresionT e1, ExpresionT e2, NombreDeOperadorT opEnt, NombreDeOperadorT opReal){
+	ExpresionT e;
+
+	if ((e1.tipo != ENTERO && e1.tipo != REAL) || (e2.tipo != ENTERO && e2.tipo != REAL)) {
+		printf("ERROR: operandos no numericos en una expresion aritmetica\n");
+		e.place = -1;
+		return e;
+	}
+
+	//entero op entero
+	if (e1.tipo == ENTERO && e2.tipo == ENTERO) {
+		e.tipo = ENTERO;
+		e.place = nuevoTemporal(&ts, ENTERO);
+		gen(&tc, opEnt, e1.place, e2.place, e.place);
+	}
+	//entero op real
+	else if (e1.tipo == ENTERO) {
+		e.tipo = REAL;
+		e.place = nuevoTemporal(&ts, REAL);
+		gen(&tc, INTTOREAL, e1.place, -1, e.place);
+		gen(&tc, opReal, e.place, e2.place, e.place);
+	}
+	//real op entero
+	else if (e2.tipo == ENTERO) {
+		e.tipo = REAL;
+		e.place = nuevoTemporal(&ts, REAL);
+		gen(&tc, INTTOREAL, e2.place, -1, e.place);
+		gen(&tc, opReal, e1.place, e.place, e.place);
+	}
+	//real op real
+	else {
+		e.tipo = REAL;
+		e.place = nuevoTemporal(&ts, REAL);
+		gen(&tc, opReal, e1.place, e2.place, e.place);
+	}
+	return e;
+}

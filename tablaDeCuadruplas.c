@@ -1,10 +1,9 @@
 #include <stdio.h>
 #include "tablaDeCuadruplas.h"
 
-//Nombre de cada operador para imprimirlo. Mismo orden que el enum de nombreDeOperadores.h
 static char * nombresOperadores[] = {
     "SUMA_ENT", "SUMA_REAL", "RESTA_ENT", "RESTA_REAL", "MULT_ENT", "MULT_REAL",
-    "DIV_REAL", "DIV_ENT", "COPIA", "INTTOREAL"
+    "DIV_REAL", "DIV_ENT", "COPIA", "INTTOREAL", "MOD"
 };
 
 
