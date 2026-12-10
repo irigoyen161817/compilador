@@ -1,10 +1,9 @@
-algoritmo prueba;
+algoritmo errorNoDeclarada;
     ent x: entero;
 {Prec: cierto}
     var
-        a, b: entero;
+        a: entero;
     fvar;
-    a := b;
     a := z
 {Post: cierto}
 falgoritmo.

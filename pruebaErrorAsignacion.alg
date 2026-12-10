@@ -1,10 +1,10 @@
-algoritmo asignacionError;
+algoritmo errorAsignacion;
     ent x: entero;
 {Prec: cierto}
     var
         a: entero;
-        c: real;
+        r: real;
     fvar;
-    a := c
+    a := r
 {Post: cierto}
 falgoritmo.

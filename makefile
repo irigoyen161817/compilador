@@ -20,10 +20,5 @@ tablaDeCuadruplas.o: tablaDeCuadruplas.c
 listaCadenas.o: listaCadenas.c
 	gcc -c listaCadenas.c
 
-scanner: scannerBeta.l
-	flex scannerBeta.l
-	gcc lex.yy.c -lfl
-	mv a.exe scanner
-
 clean:
 	rm *.tab.* lex.yy.c *.o

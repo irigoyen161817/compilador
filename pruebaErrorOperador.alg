@@ -1,10 +1,10 @@
-algoritmo operacionesError;
+algoritmo errorOperador;
     ent x: entero;
 {Prec: cierto}
     var
         a: entero;
-        c: real;
+        r: real;
     fvar;
-    a := c div a
+    a := r div a
 {Post: cierto}
 falgoritmo.
