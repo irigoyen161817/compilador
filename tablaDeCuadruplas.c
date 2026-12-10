@@ -3,13 +3,15 @@
 
 static char * nombresOperadores[] = {
     "SUMA_ENT", "SUMA_REAL", "RESTA_ENT", "RESTA_REAL", "MULT_ENT", "MULT_REAL",
-    "DIV_REAL", "DIV_ENT", "COPIA", "INTTOREAL", "MOD"
+    "DIV_REAL", "DIV_ENT", "COPIA", "INTTOREAL", "MOD",
+    "MENOS_UNARIO_ENT", "MENOS_UNARIO_REAL"
 };
 
 //Como se escribe cada operador al imprimir. Mismo orden que el enum de nombreDeOperadores.h
 static char * simbolosOperadores[] = {
     "+", "+", "-", "-", "*", "*",
-    "/", "div", "", "inttoreal", "mod"
+    "/", "div", "", "inttoreal", "mod",
+    "-", "-"
 };
 
 

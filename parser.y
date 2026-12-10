@@ -282,7 +282,10 @@ exp_aV: exp_aV masTK exp_aV
 		}
 		$$ = generaOperacion($1, $3, DIV_ENT, DIV_ENT);
 	}
-	| parentesisAbiertoTK exp_aV parentesisCerradoTK {}
+	| parentesisAbiertoTK exp_aV parentesisCerradoTK
+	{
+		$$ = $2;
+	}
 	| operandoV { $$ = $1; }
 	| literalEnteroTK
 	{
@@ -305,8 +308,31 @@ exp_aV: exp_aV masTK exp_aV
 		$$.place = posicion;
 		$$.tipo = REAL;
 	}
-	| menosTK exp_aV %prec menosUnarioTK {}
-	| masTK exp_aV %prec menosUnarioTK {}
+	| menosTK exp_aV %prec menosUnarioTK
+	{
+		if ($2.tipo == ENTERO) {
+			$$.tipo = ENTERO;
+			$$.place = nuevoTemporal(&ts, ENTERO);
+			gen(&tc, MENOS_UNARIO_ENT, $2.place, -1, $$.place);
+		}
+		else if ($2.tipo == REAL) {
+			$$.tipo = REAL;
+			$$.place = nuevoTemporal(&ts, REAL);
+			gen(&tc, MENOS_UNARIO_REAL, $2.place, -1, $$.place);
+		}
+		else {
+			printf("ERROR: el menos unario solo admite operandos numericos\n");
+			YYABORT;
+		}
+	}
+	| masTK exp_aV %prec menosUnarioTK
+	{
+		if ($2.tipo != ENTERO && $2.tipo != REAL) {
+			printf("ERROR: el mas unario solo admite operandos numericos\n");
+			YYABORT;
+		}
+		$$ = $2;
+	}
 	;
 exp_bV: exp_bV yTK exp_bV {}
 	| exp_bV oTK exp_bV {}

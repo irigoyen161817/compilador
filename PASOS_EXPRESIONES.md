@@ -27,9 +27,9 @@ ejecución) y su `tipo`. Las operaciones se apuntan como cuádruplas con `gen()`
 | 4 | Asignación `operandoV := expresionV` | Alejandro | hecho y probado (`pruebaAsignacion.alg`, `pruebaAsignacionError.alg`) |
 | 5 | Literales numéricos | Alejandro | hecho y probado (`pruebaLiterales.alg`) |
 | 6 | Operadores binarios `+ - * / div mod` | Alejandro | hecho y probado (`pruebaOperaciones.alg`, `pruebaOperacionesError.alg`) |
-| 7 | Menos/más unario y paréntesis | | pendiente |
+| 7 | Menos/más unario y paréntesis | Alejandro | hecho y probado (`pruebaUnarios.alg`, `pruebaUnariosError.alg`) |
 | 8 | Prioridades y asociatividad (`%left`, `%prec`) | Alejandro | hecho y probado (`pruebaPrioridades.alg`); el `%prec` del menos unario se verá en el paso 7 |
-| 9 | Programas de prueba de todo lo anterior | | pendiente |
+| 9 | Programas de prueba de todo lo anterior | Alejandro | hecho (un `.alg` por paso; `programa3.alg` genera toda su parte aritmética) |
 
 ## Detalle de los pasos pendientes
 
