@@ -15,7 +15,7 @@ LiteralT nuevoLiteralCadena(char * valor){
     LiteralT l;
     l.tipoDelValor = CADENA;
     if ((l.valor.valorCadena = strdup(valor)) == NULL){
-        printf("\t\t Literal.c: No hasy memoria para crear la constante %s\n", valor);
+        printf("\t\t Literal.c: No hay memoria para crear la constante %s\n", valor);
         exit(1);
     }
     return l;

@@ -125,7 +125,6 @@
 
  //PARTE 2.4: Asignacion de traducciones a las variables
 
-//%type <entero> listaDeclConstantesV  //para contar las que se definen
 %type <entero> d_tipoV
 %type <palid> lista_idV
 %type <entero> tipo_baseV
