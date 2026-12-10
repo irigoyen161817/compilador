@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include "tablaDeCuadruplas.h"
 
+//Nombre de cada operador para imprimirlo. Mismo orden que el enum de nombreDeOperadores.h
+static char * nombresOperadores[] = {
+    "SUMA_ENT", "SUMA_REAL", "RESTA_ENT", "RESTA_REAL", "MULT_ENT", "MULT_REAL",
+    "DIV_REAL", "DIV_ENT", "COPIA", "INTTOREAL"
+};
+
 
 TablaDeCuadruplas nuevaTablaDeCuadruplas() {
     TablaDeCuadruplas tabla;
@@ -29,8 +35,8 @@ void imprimeTablaDeCuadruplas(TablaDeCuadruplas tablaCuadruplas) {
     int i;
     printf("TABLA DE CUADRUPLAS\n");
     for (i = 0; i < tablaCuadruplas.indiceElementoLibre; i++) {
-        printf("%d\t%d\t%d\t%d\t%d\n", i,
-               tablaCuadruplas.tabla[i].operador,
+        printf("%d\t%-10s\t%d\t%d\t%d\n", i,
+               nombresOperadores[tablaCuadruplas.tabla[i].operador],
                tablaCuadruplas.tabla[i].indiceOperando1TS,
                tablaCuadruplas.tabla[i].indiceOperando2TS,
                tablaCuadruplas.tabla[i].indiceResultadoTS);

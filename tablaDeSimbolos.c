@@ -3,6 +3,9 @@
 #include <string.h>
 #include "tablaDeSimbolos.h"
 
+//Nombre de cada tipo para imprimirlo. Mismo orden que el enum de nombresDeTipos.h
+static char * nombresTipos[] = {"BOOLEANO", "CADENA", "CARACTER", "ENTERO", "REAL"};
+
 
 TablaDeSimbolos nuevaTablaDeSimbolos() {
     TablaDeSimbolos tabla;
@@ -55,6 +58,6 @@ void imprimeTablaDeSimbolos(TablaDeSimbolos tablaSimbolos) {
     int i;
     printf("TABLA DE SIMBOLOS\n");
     for (i = 0; i < tablaSimbolos.indiceElementoLibre; i++) {
-        printf("%d\t%s\t%d\n", i, tablaSimbolos.tabla[i].nombre, tablaSimbolos.tabla[i].tipo);
+        printf("%d\t%s\t%s\n", i, tablaSimbolos.tabla[i].nombre, nombresTipos[tablaSimbolos.tabla[i].tipo]);
     }
 }
