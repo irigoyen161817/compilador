@@ -10,7 +10,9 @@ typedef enum nombreDeOperadorT
     MULT_ENT,
     MULT_REAL,
     DIV_REAL,
-    DIV_ENT
+    DIV_ENT,
+    COPIA,
+    INTTOREAL
 } NombreDeOperadorT;
 
 #endif

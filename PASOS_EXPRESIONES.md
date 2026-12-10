@@ -23,8 +23,8 @@ ejecución) y su `tipo`. Las operaciones se apuntan como cuádruplas con `gen()`
 | 2 | `ExpresionT` (place + tipo) en `%union` y `%type` | Alejandro | hecho |
 | 3 | `operandoV: identificadorTK` (E -> id) y reglas de paso | Alejandro | hecho y probado |
 | — | Tabla de cuádruplas: `gen`, `imprimeTablaDeCuadruplas`, `tc` | Javier | hecho |
-| — | Completar enum: `COPIA`, `INTTOREAL`, `MOD`, `MENOS_UNARIO_ENT`, `MENOS_UNARIO_REAL` | Javier | pendiente |
-| 4 | Asignación `operandoV := expresionV` | | pendiente |
+| — | Enum: `COPIA`, `INTTOREAL` (los demás se añaden en los pasos 6 y 7) | Alejandro | hecho |
+| 4 | Asignación `operandoV := expresionV` | Alejandro | hecho y probado (`pruebaAsignacion.alg`, `pruebaAsignacionError.alg`) |
 | 5 | Literales numéricos | Alejandro | hecho y probado (`pruebaLiterales.alg`) |
 | 6 | Operadores binarios `+ - * / div mod` | | pendiente |
 | 7 | Menos/más unario y paréntesis | | pendiente |

@@ -285,7 +285,6 @@ oprelV: menorTK {}
 	;
 operandoV: identificadorTK
 	{
-		//E -> id (Tema 7, pag. 203, regla 6)
 		int posicion = buscaSimbolo(&ts, $1);
 		if (posicion == -1) {
 			printf("ERROR: la variable %s no esta declarada\n", $1);
@@ -312,7 +311,20 @@ instruccionV: continuarTK {}
 	| iteracionV {}
 	| accion_llV {}
 	;
-asignacionV: operandoV asignacionTK expresionV {}
+asignacionV: operandoV asignacionTK expresionV
+	{
+		//mismo tipo
+		if ($1.tipo == $3.tipo)
+			gen(&tc, COPIA, $3.place, -1, $1.place);
+		//igualar entero a real
+		else if ($1.tipo == REAL && $3.tipo == ENTERO)
+			gen(&tc, INTTOREAL, $3.place, -1, $1.place);
+		//tipos incompatibles
+		else {
+			printf("ERROR: tipos incompatibles en la asignacion\n");
+			YYABORT;
+		}
+	}
 	| operando_booleanoV asignacionTK expresionV {}
 	;
 alternativaV: siTK expresionV entoncesTK instruccionesV lista_opcionesV fsiTK {}
